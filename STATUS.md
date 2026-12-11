@@ -6,12 +6,12 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 |---|---|---|---|
 | W0 | Scaffold, contracts, CI, Pages | orchestrator | ✅ done |
 | T1 | Rules engine (`src/sim/rules`) | Sonnet | ✅ merged (296 rules tests) |
-| T2 | Ball physics and contact (`src/sim/physics`) | Sonnet | 🔨 in progress |
+| T2 | Ball physics and contact (`src/sim/physics`) | Sonnet | ✅ merged (contact targets met) |
 | T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | ✅ merged (192 players, 467 lines) |
 | T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged (incl. phone touch-layout fix) |
 | T5 | Characters and art (`src/art`) | Sonnet | ✅ merged first pass (polish in T5b) |
 | T6 | Audio (`src/audio`) | Sonnet | ✅ merged (unheard: needs a listen and level check) |
-| T7 | Delivery view and Nets | — | waiting on T2, T4, T5, T6 |
+| T7 | Delivery view and Nets | — | ready |
 | A | **Milestone A: Ankur playtests Nets** | — | |
 | T8–T11 | Field view, AI and quick sim, broadcast, match flow | — | |
 | B | **Milestone B: full one-day match** | — | |
@@ -33,3 +33,9 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
   from a real political family's surname.
 - 2026-12-11: Phone layout: when touch controls show, the picture drops one integer scale so
   the controls sit fully in the side gutters (iPhone → 4x). Overlay only on 16:9 phones.
+- 2026-12-12: Physics (T2): orchestrator cut spin turn (`turnBase` 4.0 → 1.8). A stock
+  off-break on a flat pitch now turns about 0.4 m, not 1 m (which was a leg-side wide).
+- 2026-12-12: Balance items for T17: bowled is rare next to LBW (pad model); a bouncer
+  only reaches about 1.3 m at the batter (should be 1.5–1.8 m); stumpings are rare.
+- 2026-12-12: Ankur sent a ROM of the inspiring game and asked for it "to the T". We
+  copy nothing from it (no assets, music, screens or text). Mechanics he describes are fine.

@@ -82,7 +82,7 @@ export const TUNING = {
 
   // ── Bounce ──────────────────────────────────────────────────────────────────
   /** Sideways velocity change of a stock turner at movement 99 on a fully dry, fully worn pitch. */
-  turnBase: 4.0,
+  turnBase: 1.8,
   /** Movement rating floor for turn. */
   turnMovementFloor: 0.2,
   /** Wear multiplies turn by (turnWearFloor + turnWearGain * wear). */
