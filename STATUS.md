@@ -10,7 +10,7 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | ✅ merged (192 players, 467 lines) |
 | T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged (incl. phone touch-layout fix) |
 | T5 | Characters and art (`src/art`) | Sonnet | 🔨 in progress |
-| T6 | Audio (`src/audio`) | Sonnet | 🔨 in progress |
+| T6 | Audio (`src/audio`) | Sonnet | ✅ merged (unheard: needs a listen and level check) |
 | T7 | Delivery view and Nets | — | waiting on T2, T4, T5, T6 |
 | A | **Milestone A: Ankur playtests Nets** | — | |
 | T8–T11 | Field view, AI and quick sim, broadcast, match flow | — | |
