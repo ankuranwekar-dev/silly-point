@@ -111,7 +111,7 @@ for (const c of todo) {
   const spec = spectrogram(mono, b64.sr);
   writeFileSync(`${OUT}/${c.name}.png`, spec.png);
   rows.push({ name: c.name, peak: b64.peakRaw, rmsDb: 10 * Math.log10(sum / Math.max(1, mono.length) + 1e-12), clipped: clipped / Math.max(1, mono.length), lowShare: spec.lowShare, seconds: mono.length / b64.sr });
-  console.log(`${c.name.padEnd(20)} peak ${b64.peakRaw.toFixed(2)}  rms ${rows.at(-1)!.rmsDb.toFixed(1)} dBFS  clipped ${(rows.at(-1)!.clipped * 100).toFixed(2)}%  <150Hz ${(spec.lowShare * 100).toFixed(0)}%  ${rows.at(-1)!.seconds.toFixed(1)}s`);
+  console.info(`${c.name.padEnd(20)} peak ${b64.peakRaw.toFixed(2)}  rms ${rows.at(-1)!.rmsDb.toFixed(1)} dBFS  clipped ${(rows.at(-1)!.clipped * 100).toFixed(2)}%  <150Hz ${(spec.lowShare * 100).toFixed(0)}%  ${rows.at(-1)!.seconds.toFixed(1)}s`);
 }
 writeFileSync(`${OUT}/levels.json`, JSON.stringify(rows, null, 1));
 await browser.close();
