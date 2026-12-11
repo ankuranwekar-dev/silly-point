@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Input lab</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+      #bar {
+        position: fixed; top: max(2px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+        display: flex; gap: 6px; z-index: 10; opacity: 0.85;
+      }
+      #bar button {
+        font: bold 12px monospace; min-width: 56px; min-height: 36px; padding: 0 8px;
+        background: #222a55; color: #fff; border: 1px solid #8f9bd0; border-radius: 6px; touch-action: manipulation;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen"></canvas>
+    <div id="bar">
+      <button id="layout">LAYOUT</button>
+      <button id="fade">FADE</button>
+      <button id="wipe">WIPE</button>
+      <button id="slats">SLATS</button>
+      <button id="crt">CRT</button>
+    </div>
+    <script type="module" src="./input.ts"></script>
+  </body>
+</html>
