@@ -10,8 +10,9 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | ✅ merged (192 players, 467 lines) |
 | T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged (incl. phone touch-layout fix) |
 | T5 | Characters and art (`src/art`) | Sonnet | ✅ merged first pass (polish in T5b) |
-| T6 | Audio (`src/audio`) | Sonnet | ✅ merged (unheard: needs a listen and level check) |
-| T7 | Delivery view and Nets | — | ready |
+| T6 | Audio (`src/audio`) | Sonnet | ✅ merged (levels measured; still needs a human listen) |
+| T7 | Delivery view and Nets | Sonnet | 🔨 in progress |
+| T5b | Overhead field art, grounds, landmarks, logos, trophy, character polish | Sonnet | 🔨 in progress |
 | A | **Milestone A: Ankur playtests Nets** | — | |
 | T8–T11 | Field view, AI and quick sim, broadcast, match flow | — | |
 | B | **Milestone B: full one-day match** | — | |
@@ -39,3 +40,6 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
   only reaches about 1.3 m at the batter (should be 1.5–1.8 m); stumpings are rare.
 - 2026-12-12: Ankur sent a ROM of the inspiring game and asked for it "to the T". We
   copy nothing from it (no assets, music, screens or text). Mechanics he describes are fine.
+- 2026-12-12: Audio levels measured with `tools/audiocheck.ts` (headless recording, WAVs
+  and spectrograms in `tools/out/audio/`): nothing clips, tracks are within 1.5 dB of each
+  other. The crowd was about 10 dB too quiet, so its bus trim went from 0.6 to 1.6.

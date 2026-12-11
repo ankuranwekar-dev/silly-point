@@ -130,7 +130,7 @@ export interface BedParams {
 export function bedParams(level: number): BedParams {
   const l = clamp01(level);
   return {
-    murmur: 0.05 + 0.3 * Math.pow(l, 1.3),
+    murmur: 0.08 + 0.3 * Math.pow(l, 1.3),
     brightHz: 420 + 700 * l,
     chatterPerSec: 0.7 + 6 * l,
     chatterVol: 0.05 + 0.13 * l,

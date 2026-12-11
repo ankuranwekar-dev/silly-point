@@ -4,7 +4,7 @@
 export const DEFAULT_VOLUMES = { master: 0.8, music: 0.7, sfx: 0.9, crowd: 0.7 };
 
 /** Fixed per-bus trims so that volume 1 on every slider is a balanced mix. */
-export const BUS_TRIM = { music: 0.5, sfx: 0.55, crowd: 0.6 };
+export const BUS_TRIM = { music: 0.5, sfx: 0.55, crowd: 1.6 };
 
 /** Sends into the shared stadium reverb. */
 export const REVERB = { seconds: 1.8, decay: 3, sfxSend: 0.1, crowdSend: 0.28, musicSend: 0.05 };
