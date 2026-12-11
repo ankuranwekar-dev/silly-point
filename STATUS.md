@@ -11,9 +11,9 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged (incl. phone touch-layout fix) |
 | T5 | Characters and art (`src/art`) | Sonnet | ✅ merged first pass (polish in T5b) |
 | T6 | Audio (`src/audio`) | Sonnet | ✅ merged (levels measured; still needs a human listen) |
-| T7 | Delivery view and Nets | Sonnet | 🔨 in progress |
+| T7 | Delivery view and Nets | Sonnet | ✅ merged (played by touch and keys in headless Chromium) |
 | T5b | Overhead field art, grounds, landmarks, logos, trophy, character polish | Sonnet | ✅ merged |
-| A | **Milestone A: Ankur playtests Nets** | — | |
+| A | **Milestone A: Ankur playtests Nets** | Ankur | ▶️ ready to play |
 | T8–T11 | Field view, AI and quick sim, broadcast, match flow | — | |
 | B | **Milestone B: full one-day match** | — | |
 | T12–T15 | Menus, Test, World Cup, phone/PWA | — | |
@@ -49,3 +49,6 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
   screen, so left/right match the delivery view. The landmark sits behind the striker.
 - Playtest question for Milestone A: the plan maps D-pad ↑ to "straight", but from the
   camera behind the bowler a straight drive travels DOWN the screen. Check it feels right.
+- 2026-12-12: T7 known gaps for later tasks: a ball hit into the field is only estimated
+  until T8; the bowler keeps a ball in hand after release (art); keeper/slip stand-ins;
+  the result card shows after every ball hit into the field.

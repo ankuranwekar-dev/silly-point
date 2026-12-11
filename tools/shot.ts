@@ -2,7 +2,7 @@
  * Screenshot a page in headless Chromium (works without a visible browser).
  *
  *   npx tsx tools/shot.ts <url> <out.png> [--size 852x393] [--dpr 3] [--touch] [--wait 800]
- *       [--keys "ArrowLeft,KeyZ"] [--touches "x,y;x,y"]
+ *       [--keys "ArrowLeft,KeyZ"] [--script "w500,tEnter,sx.png"] [--touches "x,y;x,y"]
  *
  * --touches holds several fingers down at once (CSS px) before the screenshot, to check multi-touch.
  * Console errors are printed, and make the process exit non-zero.
@@ -48,6 +48,19 @@ if (touches) {
   const cdp = await context.newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points });
   await page.waitForTimeout(200);
+}
+// --script "w500,tEnter,w300,dArrowUp,uArrowUp,sextra.png": w=wait ms, d=key down, u=key up, t=tap, s=extra screenshot
+const script = opt('--script');
+if (script) {
+  for (const step of script.split(',')) {
+    const op = step[0];
+    const arg = step.slice(1);
+    if (op === 'w') await page.waitForTimeout(Number(arg));
+    else if (op === 'd') await page.keyboard.down(arg);
+    else if (op === 'u') await page.keyboard.up(arg);
+    else if (op === 't') { await page.keyboard.down(arg); await page.waitForTimeout(60); await page.keyboard.up(arg); }
+    else if (op === 's') await page.screenshot({ path: arg });
+  }
 }
 await page.screenshot({ path: out });
 if (errors.length) {
