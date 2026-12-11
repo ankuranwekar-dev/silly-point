@@ -41,6 +41,8 @@ export interface Pose {
   point: number;
   /** Eyes closed / looking down (0..1): used when walking off dejected. */
   down: number;
+  /** 0..1: the right wrist is cocked and the fingers spread (a spinner's release flick). */
+  flick: number;
 }
 
 export type PoseKey = keyof Pose;
@@ -54,7 +56,7 @@ export const BASE_POSE: Pose = {
   kL: -90, kR: 90, eL: -70, eR: 70,
   hLx: -14, hLy: -33, hRx: 14, hRy: -33,
   bo: 0, bx: 0, by: -20, ba: 0, bw: 0.8, bt: 1,
-  ball: 0, near: 1, shout: 0, down: 0, point: 0,
+  ball: 0, near: 1, shout: 0, down: 0, point: 0, flick: 0,
 };
 
 export type PartialPose = Partial<Pose>;

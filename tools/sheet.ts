@@ -6,7 +6,10 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { encodePng } from './png';
-import { ANIM_NAMES, PALETTE, animInfo, characterFrame, hexToRgb, lookFor, prop } from '../src/art';
+import { ANIM_NAMES, FIELD_ANIMS, FIELD_FACINGS, FIELD_FRAMES, FIELD_ROLES, LANDMARK_IDS, PALETTE, animInfo, channelLogo, characterFrame, deliveryBackdrop, drawGround, fieldBall, fieldFigure, hexToRgb, landmarkBackdrop, landmarkOverhead, lookFor, prop, scaleImage, sillyPointLogo, trophy } from '../src/art';
+import type { BackdropLight, FieldRole } from '../src/art';
+import { GROUNDS, SPONSORS } from '../src/data';
+import type { Weather } from '../src/core/types';
 import type { CharacterLook, CharacterRole, BowlerType, AnimName } from '../src/art';
 import type { Appearance, HairStyle, Kit, PixelImage, Player } from '../src/core/types';
 import { TEST_KIT, TEST_WHITES, makePlayer } from '../src/core/testkit';
@@ -216,6 +219,114 @@ function main(): void {
   save('patterns', renderPatterns(88, 3));
   save('scene', renderScene(TEST_KIT, KITS.dark!, 4));
   void TEST_KIT;
+  worldSheets();
+}
+
+// ── T5b: field figures, grounds, landmarks, backdrops, logos ──
+function tile(cv: Canvas, im: PixelImage, x: number, y: number): void { cv.blit(im, x, y); }
+
+function worldSheets(): void {
+  // field figures: per role, rows = anim x kit, columns = 8 facings x frames
+  for (const role of FIELD_ROLES) {
+    const CW = 22, CH = 18, gap = 3;
+    const rows = FIELD_ANIMS.length * Object.keys(KITS).length;
+    const cols = FIELD_FACINGS.length * 4;
+    const cv = new Canvas(cols * CW + FIELD_FACINGS.length * gap + 2, rows * (CH + 1) + 2, PALETTE.grass);
+    let r = 0;
+    for (const anim of FIELD_ANIMS) for (const [kn, kit] of Object.entries(KITS)) {
+      const look = lookFor(player({ skin: (r % 6) as 0 | 1 | 2 | 3 | 4 | 5 }), kit, { role: role as FieldRole });
+      FIELD_FACINGS.forEach((facing, fi) => {
+        for (let f = 0; f < FIELD_FRAMES[anim]; f++) {
+          const x = 1 + fi * (4 * CW + gap) + f * CW, y = 1 + r * (CH + 1);
+          cv.rect(x, y, CW, CH, (f + fi) % 2 ? PALETTE.grassDark : PALETTE.grass);
+          const im = fieldFigure({ role: role as FieldRole, anim, frame: f, look, facing });
+          tile(cv, im, x, y);
+        }
+      });
+      cv.text(`${anim} ${kn}`, 2, 1 + r * (CH + 1) + 1, PALETTE.white);
+      r++;
+    }
+    save(`field-figures-${role}`, scaleCanvas(cv, 2));
+  }
+  // the ball
+  {
+    const cv = new Canvas(220, 70, PALETTE.grass);
+    [0, 0.5, 2, 5, 9].forEach((h, hi) => {
+      for (let s = 0; s < 4; s++) {
+        const fb = fieldBall({ height: h, seam: s, ball: hi % 2 ? 'red' : 'white' });
+        const x = 10 + s * 12 + hi * 0, y = 10 + hi * 11;
+        cv.blit(fb.shadow, x + 80 - fb.shadow.anchorX, y + 40 - fb.shadow.anchorY);
+        cv.blit(fb.ball, x - fb.ball.anchorX + 80, y + 40 - fb.ball.anchorY - Math.round(fb.liftPx));
+        cv.blit(fb.ball, x - fb.ball.anchorX, y - fb.ball.anchorY);
+      }
+    });
+    save('field-ball', scaleCanvas(cv, 6));
+  }
+  // grounds at two scales, with the render time
+  for (const id of ['AFG-ground', 'AUS-ground', 'SL-ground', 'final-venue', 'ENG-ground']) {
+    const g = GROUNDS.find((x) => x.id === id)!;
+    for (const scale of [1, 2]) {
+      const m = 52 + 22;
+      const w = Math.round((g.boundary.square + m) * 2 * scale), h = Math.round((g.boundary.straight + m) * 2 * scale);
+      const t0 = performance.now();
+      const im = drawGround({ ground: g, scale, originX: -(w / 2) / scale, originY: -(h / 2) / scale, width: w, height: h, sightscreen: id === 'AUS-ground' ? 'black' : 'white' });
+      const ms = performance.now() - t0;
+      console.info(`ground ${id} @${scale}x: ${w}x${h} in ${ms.toFixed(1)} ms`);
+      writeFileSync(`${OUT}/ground-${id}-x${scale}.png`, encodePng(im, 1));
+    }
+  }
+  // landmarks, both views
+  {
+    const cv = new Canvas(4 * 150, 3 * 100, '#8fc0ee');
+    LANDMARK_IDS.forEach((id, i) => {
+      const im = landmarkBackdrop(id);
+      const cx = (i % 4) * 150, cy = Math.floor(i / 4) * 100;
+      cv.rect(cx, cy + 92, 150, 8, PALETTE.grass);
+      cv.blit(im, cx + 75 - im.anchorX, cy + 92 - im.anchorY);
+      cv.text(id, cx + 2, cy + 2, PALETTE.ink);
+    });
+    save('landmarks-backdrop', scaleCanvas(cv, 2));
+    const co = new Canvas(6 * 44, 2 * 56, PALETTE.grass);
+    LANDMARK_IDS.forEach((id, i) => {
+      const im = landmarkOverhead(id);
+      const cx = (i % 6) * 44, cy = Math.floor(i / 6) * 56;
+      co.blit(im, cx + 22 - im.anchorX, cy + 30 - im.anchorY);
+      co.text(id.slice(0, 9), cx + 2, cy + 2, PALETTE.white);
+    });
+    save('landmarks-overhead', scaleCanvas(co, 4));
+  }
+  // delivery backdrops: four weather/light combinations on different grounds
+  const combos: [string, string, Weather, BackdropLight][] = [
+    ['ENG-ground', 'sunny-day', 'sunny', 'day'], ['AFG-ground', 'overcast-day', 'overcast', 'day'],
+    ['BAN-ground', 'humid-dusk', 'humid', 'dusk'], ['SA-ground', 'sunny-floodlights', 'sunny', 'floodlights'],
+    ['SL-ground', 'sunny-day', 'sunny', 'day'], ['NZ-ground', 'overcast-day', 'overcast', 'day'],
+  ];
+  for (const [gid, name, weather, light] of combos) {
+    const g = GROUNDS.find((x) => x.id === gid)!;
+    const im = deliveryBackdrop({ ground: g, width: 384, height: 216, weather, light, sponsors: SPONSORS, sightscreen: light === 'day' ? 'white' : 'black' });
+    writeFileSync(`${OUT}/backdrop-${gid}-${name}.png`, encodePng(im, 2));
+  }
+  // logos and trophy at real size and 3x
+  {
+    const cv = new Canvas(400, 300, '#101a38');
+    const t1 = sillyPointLogo(300);
+    cv.blit(t1, 10, 8);
+    const t2 = sillyPointLogo(192);
+    cv.blit(t2, 10, 150);
+    let x = 220;
+    for (const s of [16, 24, 64, 96]) { const l = channelLogo(s); cv.blit(l, x, 170 + (s > 50 ? 0 : 0)); x += s + 6; if (x > 380) break; }
+    cv.blit(trophy(40), 330, 8); cv.blit(trophy(64), 330, 60);
+    save('logos-1x', scaleCanvas(cv, 2));
+    save('logo-title-384', (() => { const c = new Canvas(384, 216, '#101a38'); c.blit(sillyPointLogo(340), 22, 30); return scaleCanvas(c, 3); })());
+    const big = new Canvas(700, 300, '#101a38');
+    let bx = 4;
+    for (const s of [16, 24, 64, 96]) { const l = scaleImage(channelLogo(s), 3); big.blit(l, bx, 4); bx += l.width + 6; }
+    save('logos-channel-3x', big);
+    const tr = new Canvas(560, 340, '#101a38');
+    let tx = 4;
+    for (const s of [32, 64, 96]) { const l = scaleImage(trophy(s), 3); tr.blit(l, tx, 4); tx += l.width + 8; }
+    save('logos-trophy-3x', tr);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

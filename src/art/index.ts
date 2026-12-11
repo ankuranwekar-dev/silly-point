@@ -20,3 +20,16 @@ export { ANIM_NAMES } from './registry';
 export type { View } from './figure';
 export { prop } from './props';
 export type { PropId, PropOptions } from './props';
+
+// ── field (overhead) view, world dressing, logos ──
+export { fieldFigure, FIELD_ROLES, FIELD_ANIMS, FIELD_FACINGS, FIELD_FRAMES } from './field/figure';
+export type { FieldFigureRequest, FieldRole, FieldAnim, FieldFacing } from './field/figure';
+export { fieldBall } from './field/ball';
+export type { FieldBall, FieldBallRequest } from './field/ball';
+export { drawGround, groundTile, clearGroundTiles, groundTileStats, groundExtent, landmarkWorldPos } from './field/ground';
+export type { GroundRequest, GroundTileRequest } from './field/ground';
+export { landmarkBackdrop, landmarkOverhead, LANDMARK_IDS } from './world/landmarks';
+export { deliveryBackdrop } from './world/backdrop';
+export type { BackdropRequest, BackdropSponsor, BackdropLight } from './world/backdrop';
+export { sillyPointLogo, channelLogo, trophy, CHANNEL } from './world/logos';
+export { scaleImage, flipImage } from './draw';

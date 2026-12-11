@@ -156,11 +156,13 @@ const FRONT_BASE: PartialPose = {
   bo: 3, hLx: -14, hLy: -33, hRx: 15, hRy: -32, ba: 8, bw: 0.7,
 };
 
+/** Running between the wickets, front view: knees driving high, a bounce, arms pumping, bat swung in the near hand. */
 function runKeys(): Key[] {
-  const A = { hy: 45, fLx: -7, fLy: -5, fRx: 6, fRy: 5, hLx: -13, hLy: -32, hRx: 13, hRy: -16, kR: 90, lean: -2, ba: 20 };
-  const B = { hy: 49, fLx: -6, fLy: 0, fRx: 7, fRy: 9, hLx: -11, hLy: -24, hRx: 13, hRy: -24, ba: 10 };
-  const C = { hy: 45, fLx: -6, fLy: 5, fRx: 7, fRy: -5, hLx: -13, hLy: -16, hRx: 13, hRy: -32, lean: 2, ba: -10 };
-  const D = { hy: 49, fLx: -7, fLy: 9, fRx: 6, fRy: 0, hLx: -13, hLy: -24, hRx: 12, hRy: -24, ba: 0 };
+  const arms = { eL: -55, eR: 55, kL: -60, kR: 60 };
+  const A = { ...arms, hy: 44, hx: -1.5, fLx: -7, fLy: 15, fRx: 7, fRy: 0, hLx: -9, hLy: -8, hRx: 14, hRy: -31, lean: -3, ba: 28 };
+  const B = { ...arms, hy: 51, hx: 0, fLx: -7, fLy: 6, fRx: 7, fRy: 6, hLx: -12, hLy: -20, hRx: 13, hRy: -20, ba: 8 };
+  const C = { ...arms, hy: 44, hx: 1.5, fLx: -7, fLy: 0, fRx: 7, fRy: 15, hLx: -14, hLy: -31, hRx: 9, hRy: -8, lean: 3, ba: -12 };
+  const D = { ...B, hLx: -13, hRx: 12, hLy: -20, hRy: -20, ba: 8 };
   return [k(0, A), k(0.25, B), k(0.5, C), k(0.75, D), k(1, A)];
 }
 
@@ -191,13 +193,13 @@ const FRONT: Partial<Record<BatterAnim, AnimDef>> = {
   run: { view: 'front', frames: 6, fps: 14, loop: true, base: FRONT_BASE, keys: runKeys() },
   walkOff: {
     view: 'front', frames: 8, fps: 7, loop: true,
-    base: { ...FRONT_BASE, lean: 6, neck: 10, down: 1, ba: 0, hRy: -36 },
+    base: { ...FRONT_BASE, lean: 7, neck: 12, down: 1, ba: 0, hRy: -36, bo: 3, eL: -30, eR: 30 },
     keys: [
-      k(0, { hy: 46.5, fLx: -6, fLy: -3, fRx: 6, fRy: 3, hLx: -13, hLy: -28, hRx: 14, hRy: -35 }),
-      k(0.25, { hy: 47.2, fLx: -6, fLy: 0, fRx: 6, fRy: 1, hLx: -13, hLy: -30, hRx: 14, hRy: -35 }),
-      k(0.5, { hy: 46.5, fLx: -6, fLy: 3, fRx: 6, fRy: -3, hLx: -13, hLy: -32, hRx: 14, hRy: -35 }),
-      k(0.75, { hy: 47.2, fLx: -6, fLy: 1, fRx: 6, fRy: 0, hLx: -13, hLy: -30, hRx: 14, hRy: -35 }),
-      k(1, { hy: 46.5, fLx: -6, fLy: -3, fRx: 6, fRy: 3, hLx: -13, hLy: -28, hRx: 14, hRy: -35 }),
+      k(0, { hy: 45, hx: -1.2, fLx: -6, fLy: 8, fRx: 6, fRy: 0, hLx: -11, hLy: -22, hRx: 15, hRy: -36 }),
+      k(0.25, { hy: 47.4, hx: 0, fLx: -6, fLy: 3, fRx: 6, fRy: 3, hLx: -13, hLy: -29, hRx: 15, hRy: -36 }),
+      k(0.5, { hy: 45, hx: 1.2, fLx: -6, fLy: 0, fRx: 6, fRy: 8, hLx: -15, hLy: -36, hRx: 12, hRy: -26 }),
+      k(0.75, { hy: 47.4, hx: 0, fLx: -6, fLy: 3, fRx: 6, fRy: 3, hLx: -13, hLy: -29, hRx: 15, hRy: -36 }),
+      k(1, { hy: 45, hx: -1.2, fLx: -6, fLy: 8, fRx: 6, fRy: 0, hLx: -11, hLy: -22, hRx: 15, hRy: -36 }),
     ],
   },
   celebrate: {

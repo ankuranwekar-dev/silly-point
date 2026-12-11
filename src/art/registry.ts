@@ -13,8 +13,8 @@ export type AnimName = BatterAnim | BowlerAnim | KeeperAnim | FielderAnim | Umpi
 
 const CANVAS: Record<CharacterRole, Canvas> = {
   batter: { left: 78, right: 70, up: 168, down: 8, ref: 100 },
-  keeper: { left: 96, right: 96, up: 128, down: 16, ref: 88 },
-  fielder: { left: 96, right: 96, up: 140, down: 16, ref: 88 },
+  keeper: { left: 110, right: 110, up: 128, down: 16, ref: 88 },
+  fielder: { left: 110, right: 110, up: 140, down: 16, ref: 88 },
   bowler: { left: 60, right: 60, up: 142, down: 8, ref: 100 },
   umpire: { left: 64, right: 64, up: 130, down: 6, ref: 100 },
 };

@@ -90,8 +90,9 @@ function spin(): Record<BowlerAnim, AnimDef> {
         k(d(2), { hy: 48, lean: 4, tw: 0.8, fLx: -8, fLy: 7, fRx: 5, fRy: 1, eL: -40, hLx: -7, hLy: 26, hRx: 10, hRy: -14 }),
         k(d(4.5), { hy: 46, lean: 6, tw: 0.6, fLx: -8, fLy: 8, fRx: 4, fRy: 0, eL: -40, hLx: -5, hLy: 35, hRx: 15, hRy: 6 }, 'in'),
         // release: straight arm, snapping the wrist as it passes the top
-        k(d(6), { hy: 47, lean: 10, tw: 0.8, fLx: -8, fLy: 8, fRx: 4, fRy: 1, eL: -40, hLx: -12, hLy: -4, hRx: 3, hRy: 40 }),
-        k(d(7.5), { hy: 47, lean: 14, tw: 0.9, fLx: -7, fLy: 8, fRx: 4, fRy: 4, eL: -40, hLx: -15, hLy: -12, hRx: -10, hRy: 8, ball: 0 }),
+        k(d(5), { hy: 46.5, lean: 8, tw: 0.7, fLx: -8, fLy: 8, fRx: 4, fRy: 0, eL: -40, hLx: -8, hLy: 14, hRx: 8, hRy: 24, flick: 0.5 }),
+        k(d(6), { hy: 47, lean: 10, tw: 0.8, fLx: -8, fLy: 8, fRx: 4, fRy: 1, eL: -40, hLx: -12, hLy: -4, hRx: 3, hRy: 40, flick: 1 }),
+        k(d(7.5), { hy: 47, lean: 14, tw: 0.9, fLx: -7, fLy: 8, fRx: 4, fRy: 4, eL: -40, hLx: -15, hLy: -12, hRx: -10, hRy: 8, ball: 0, flick: 0.8 }),
         k(d(9), { hy: 46.5, lean: 14, tw: 1, fLx: -6, fLy: 7, fRx: 5, fRy: 9, eL: -40, hLx: -15, hLy: -20, hRx: -14, hRy: -20, ball: 0 }),
         k(1, { ...STRIDE_A, fLx: -6, fLy: 2, fRx: 5.5, fRy: 6, lean: 8, ball: 0 }, 'smooth'),
       ],

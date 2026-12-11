@@ -150,3 +150,15 @@ describe('props', () => {
     }
   });
 });
+
+describe('umpire signals', () => {
+  it('the eight signals end in eight different pictures', () => {
+    const names = ['out', 'four', 'six', 'wide', 'noBall', 'bye', 'legBye', 'deadBall'] as const;
+    const ims = names.map((n) => characterFrame({ role: 'umpire', anim: n, frame: 9, heightPx: 80, look: look('umpire') }));
+    for (let i = 0; i < ims.length; i++) for (let j = i + 1; j < ims.length; j++) {
+      let diff = 0;
+      for (let k = 0; k < ims[i]!.data.length; k += 4) if (ims[i]!.data[k + 3] !== ims[j]!.data[k + 3] || ims[i]!.data[k] !== ims[j]!.data[k]) diff++;
+      expect(diff, `${names[i]} vs ${names[j]}`).toBeGreaterThan(60);
+    }
+  });
+});

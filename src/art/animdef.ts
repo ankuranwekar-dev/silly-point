@@ -32,7 +32,7 @@ export function mirror(p: PartialPose): PartialPose {
   set('eL', q.eR === undefined ? undefined : -q.eR); set('eR', q.eL === undefined ? undefined : -q.eL);
   set('hLx', q.hRx === undefined ? undefined : -q.hRx); set('hRx', q.hLx === undefined ? undefined : -q.hLx);
   set('hLy', q.hRy); set('hRy', q.hLy);
-  for (const f of ['tw', 'hy', 'shout', 'down'] as const) set(f, q[f]);
+  for (const f of ['tw', 'hy', 'shout', 'down', 'flick'] as const) set(f, q[f]);
   return o as PartialPose;
 }
 

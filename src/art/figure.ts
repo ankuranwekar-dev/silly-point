@@ -160,6 +160,16 @@ export function buildFigure(view: View, pose: Pose, look: CharacterLook, scale: 
     } else {
       b.ell(hc[0], hc[1], 3.1, 3.1, 0, M.SKIN, grp, 5);
     }
+    if (pose.flick > 0 && sh === shR) {
+      // wrist cocked sideways, fingers fanned out: a visible snap of the wrist at release
+      const nx = -fd[1] / fl, ny = fd[0] / fl, f = pose.flick;
+      const wc: [number, number] = [hc[0] + nx * 3.4 * f, hc[1] + ny * 3.4 * f];
+      b.cap(wr[0], wr[1], 2.6, wc[0], wc[1], 2.4, M.SKIN, grp, 5.2);
+      for (const a of [-0.6, 0, 0.6]) {
+        const dx = (fd[0] / fl) * Math.cos(a) - (fd[1] / fl) * Math.sin(a), dy = (fd[0] / fl) * Math.sin(a) + (fd[1] / fl) * Math.cos(a);
+        b.cap(wc[0], wc[1], 1.1, wc[0] + dx * 6.5 * f + nx * 1.5 * f, wc[1] + dy * 6.5 * f + ny * 1.5 * f, 0.9, M.SKIN, grp, 5.6, { flat: true });
+      }
+    }
     if (pose.point > 0 && sh === shR) b.cap(hc[0], hc[1], 1.5, hc[0] + (fd[0] / fl) * 7, hc[1] + (fd[1] / fl) * 7, 1.3, M.SKIN, grp, 5.5);
   };
   drawArm(shL, armL, gArmL);

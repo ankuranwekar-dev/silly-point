@@ -125,9 +125,16 @@ export function buildHead(b: Builder, o: HeadOpts): void {
         E(0, 1.4, 8.0, 8.5, hairMat, 2);
         Cap(0, -3, 7.2, 0, -12.5, 6.4, hairMat, 2.1);
         break;
-      case 'receding': E(0, -1.4, 7.8, 7.6, hairMat, 2); break;
+      case 'receding':
+        // a crescent of hair round the back, with the nape and ears in skin so it reads as a head, not a mask
+        E(0, 1.2, 7.9, 7.0, hairMat, 2);
+        break;
     }
     if (a.hair === 'bald') { E(0, -4.0, 7.2, 3.6, M.HAIR, 2); }
+    if (o.view === 'back') {
+      E(-rx + 0.1, -2.4, 1.3, 2.0, M.SKIN, 2.4); E(rx - 0.1, -2.4, 1.3, 2.0, M.SKIN, 2.4);
+      if (look.uniform === 'umpire') E(0, -7.6, 3.4, 2.2, M.SKIN, 2.2);
+    }
   }
 
   // headwear
@@ -139,9 +146,9 @@ export function buildHead(b: Builder, o: HeadOpts): void {
       E(-8.0 + tn * 0.3, -2.6, 1.6, 4.4, M.HELMET, 6.2); E(8.0 + tn * 0.3, -2.6, 1.6, 4.4, M.HELMET, 6.2);
       // grille: bars over the face (fewer bars at small sizes so the face still reads)
       const big = o.sizePx >= 80;
-      const gx = big ? [-5.2, 0, 5.2] : [-4.8, 4.8];
+      const gx = big ? [-5.2, 0, 5.2] : o.sizePx >= 60 ? [-4.8, 4.8] : [];
       for (const u of gx) { const p = P(u + tn * 0.5, -2.0), q = P(u + tn * 0.5, -7.4); b.line(p[0], p[1], q[0], q[1], STEEL, M.SKIN); }
-      for (const v of big ? [-3.4, -6.4] : [-5.2]) { const p = P(-6.2 + tn * 0.5, v), q = P(6.2 + tn * 0.5, v); b.line(p[0], p[1], q[0], q[1], STEEL, M.SKIN); }
+      for (const v of big ? [-3.4, -6.4] : [-6.2]) { const p = P(-6.2 + tn * 0.5, v), q = P(6.2 + tn * 0.5, v); b.line(p[0], p[1], q[0], q[1], STEEL, M.SKIN); }
     } else {
       E(0, 1.2, 8.9, 8.9, M.HELMET, 6);
       E(0, -4.4, 8.0, 2.0, M.HELMET_DARK, 6.5, true);
@@ -164,7 +171,7 @@ export function buildHead(b: Builder, o: HeadOpts): void {
   } else if (hw === 'umpireHat') {
     E(0, front ? 3.4 : 2.2, 12.6, 3.0, M.HAT, 6);
     E(0, front ? 6.9 : 5.9, 7.9, 4.6, M.HAT, 6.4);
-    E(0, front ? 4.7 : 3.9, 8.0, 1.2, M.HATBAND, 6.6, true);
+    E(0, front ? 4.7 : 3.9, 8.0, 1.9, M.HATBAND, 6.6, true);
   }
   void ink; void dirOf;
 }

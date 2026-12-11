@@ -12,7 +12,7 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | T5 | Characters and art (`src/art`) | Sonnet | ✅ merged first pass (polish in T5b) |
 | T6 | Audio (`src/audio`) | Sonnet | ✅ merged (levels measured; still needs a human listen) |
 | T7 | Delivery view and Nets | Sonnet | 🔨 in progress |
-| T5b | Overhead field art, grounds, landmarks, logos, trophy, character polish | Sonnet | 🔨 in progress |
+| T5b | Overhead field art, grounds, landmarks, logos, trophy, character polish | Sonnet | ✅ merged |
 | A | **Milestone A: Ankur playtests Nets** | — | |
 | T8–T11 | Field view, AI and quick sim, broadcast, match flow | — | |
 | B | **Milestone B: full one-day match** | — | |
@@ -43,3 +43,9 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 - 2026-12-12: Audio levels measured with `tools/audiocheck.ts` (headless recording, WAVs
   and spectrograms in `tools/out/audio/`): nothing clips, tracks are within 1.5 dB of each
   other. The crowd was about 10 dB too quiet, so its bus trim went from 0.6 to 1.6.
+- 2026-12-12: Trophy redesigned: the first version (a gold ball on three stump-like
+  columns) was too close to the real World Cup trophy. It is now a two-handled silver cup.
+- 2026-12-12: Field view (T8) draws with `yUp: true`: the striker is at the top of the
+  screen, so left/right match the delivery view. The landmark sits behind the striker.
+- Playtest question for Milestone A: the plan maps D-pad ↑ to "straight", but from the
+  camera behind the bowler a straight drive travels DOWN the screen. Check it feels right.
