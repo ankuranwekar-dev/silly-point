@@ -8,7 +8,7 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | T1 | Rules engine (`src/sim/rules`) | Sonnet | ✅ merged (296 rules tests) |
 | T2 | Ball physics and contact (`src/sim/physics`) | Sonnet | 🔨 in progress |
 | T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | ✅ merged (192 players, 467 lines) |
-| T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged; 🔧 phone touch-layout fix round |
+| T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged (incl. phone touch-layout fix) |
 | T5 | Characters and art (`src/art`) | Sonnet | 🔨 in progress |
 | T6 | Audio (`src/audio`) | Sonnet | 🔨 in progress |
 | T7 | Delivery view and Nets | — | waiting on T2, T4, T5, T6 |
