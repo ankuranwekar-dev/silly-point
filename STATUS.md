@@ -5,10 +5,10 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 | ID | Task | Owner | State |
 |---|---|---|---|
 | W0 | Scaffold, contracts, CI, Pages | orchestrator | ✅ done |
-| T1 | Rules engine (`src/sim/rules`) | Sonnet | 🔨 in progress |
+| T1 | Rules engine (`src/sim/rules`) | Sonnet | ✅ merged (296 rules tests) |
 | T2 | Ball physics and contact (`src/sim/physics`) | Sonnet | 🔨 in progress |
-| T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | 🔨 in progress |
-| T4 | Engine runtime and controls (`src/engine`) | Sonnet | 🔨 in progress |
+| T3 | Teams, players, grounds, commentary (`src/data`) | Sonnet | ✅ merged (192 players, 467 lines) |
+| T4 | Engine runtime and controls (`src/engine`) | Sonnet | ✅ merged; 🔧 phone touch-layout fix round |
 | T5 | Characters and art (`src/art`) | Sonnet | 🔨 in progress |
 | T6 | Audio (`src/audio`) | Sonnet | 🔨 in progress |
 | T7 | Delivery view and Nets | — | waiting on T2, T4, T5, T6 |
@@ -23,3 +23,13 @@ Live: https://ankuranwekar-dev.github.io/silly-point/ · Plan: `PLAN.md` · Conv
 - 2026-12-11: Name **Silly Point**; public repo `ankuranwekar-dev/silly-point`; Pages via Actions.
 - 2026-12-11: Replay cameras for v1 reuse the delivery and overhead views (no side-on
   character art). A side-on camera stays in the backlog.
+- 2026-12-11: Rules (T1): `MatchState` holds ids only. The UI passes display names to
+  `scorecard()`. Test-match session breaks are shown by the match controller, which calls
+  `advanceClock()`; `applyBall` refuses to bowl until then.
+- 2026-12-11: Known rules gap: a boundary from overthrows after completed runs scores
+  `max(4, runs)`, not runs + 4. `BallOutcome` needs an `overthrowBoundary` flag later.
+- 2026-12-11: Data (T3): the broadcaster is "ORBIT 8"; the commentators are Walter Ashgrove
+  (veteran) and Rocco Delaney (excitable). Orchestrator renamed one Sri Lankan player away
+  from a real political family's surname.
+- 2026-12-11: Phone layout: when touch controls show, the picture drops one integer scale so
+  the controls sit fully in the side gutters (iPhone → 4x). Overlay only on 16:9 phones.

@@ -8,7 +8,7 @@ const ROWS: Row[] = [
   ['Lahiru Abeywickrama', 'b', 'L', 66, '', '3cknatc', 'Abeywickrama'],
   ['Nishan Kodithuwakku', 'b', 'R', 70, '', '4tkmaah', 'Kodithuwakku'],
   ['Ruwan Jayaweera', 'b', 'R', 66, '', '3wknsah'],
-  ['Sachith Bandaranaike', 'k', 'R', 62, '', '3tknaah', 'Bandaranaike'],
+  ['Sachith Wickramage', 'k', 'R', 62, '', '3tknaah'],
   ['Suren Thavarajah', 'a', 'L', 60, 'LO64', '4uknaah'],
   ['Pramod Liyanage', 'a', 'R', 58, 'OS62', '3tkmaah'],
   ['Ishan Weerasinghe', 'w', 'R', 30, 'LS74', '3cknsac'],
