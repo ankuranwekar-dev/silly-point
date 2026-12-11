@@ -52,6 +52,7 @@ export function createGame(canvas: HTMLCanvasElement, options: GameOptions = {})
   settings.subscribe((s) => { keyMap = buildKeyMap(s.keys); });
 
   let layout: Layout = computeLayout(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1, readInsets());
+  let layoutTouch = false;
   let touchLayout: TouchLayout = DEFAULT_TOUCH_LAYOUT;
   let geom: TouchGeometry = computeTouchGeometry(layout, touchLayout);
   const touch = createTouchController(input, () => geom);
@@ -64,7 +65,8 @@ export function createGame(canvas: HTMLCanvasElement, options: GameOptions = {})
   };
 
   const relayout = (): void => {
-    layout = computeLayout(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1, readInsets());
+    layoutTouch = touchVisible();
+    layout = computeLayout(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1, readInsets(), layoutTouch);
     canvas.width = layout.deviceWidth;
     canvas.height = layout.deviceHeight;
     geom = computeTouchGeometry(layout, touchLayout);
@@ -139,6 +141,8 @@ export function createGame(canvas: HTMLCanvasElement, options: GameOptions = {})
   const pdown = (e: PointerEvent): void => {
     e.preventDefault();
     if (e.pointerType !== 'mouse' && settings.get().touchControls === 'auto') autoShow = true;
+    // The picture rescales when controls appear, so settle the layout before hit-testing.
+    if (touchVisible() !== layoutTouch) relayout();
     if (!touchVisible()) return;
     const { x, y } = localXY(e);
     if (touch.down(e.pointerId, x, y, e.timeStamp)) {
@@ -200,6 +204,7 @@ export function createGame(canvas: HTMLCanvasElement, options: GameOptions = {})
     },
     render(alpha, frameMs) {
       pollPads();
+      if (touchVisible() !== layoutTouch) relayout();
       scenes.render(renderer, alpha);
       blit(pres, buffer, layout, settings.get().crt);
       if (touchVisible()) {

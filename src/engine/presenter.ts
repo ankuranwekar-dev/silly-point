@@ -53,15 +53,13 @@ export interface TouchDrawState {
 export function drawTouchControls(ctx: CanvasRenderingContext2D, st: TouchDrawState): void {
   const { geom, layout } = st;
   const d = layout.dpr;
-  const gr = layout.game;
-  const overlapsPicture = (cx: number, cy: number, r: number): boolean =>
-    cx + r > gr.x && cx - r < gr.x + gr.w && cy + r > gr.y && cy - r < gr.y + gr.h;
+  // Controls float over the picture only in overlay mode, so they are dimmed there.
+  const alpha = geom.mode === 'overlay' ? 0.45 : 1;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 
   const pad = geom.dpad;
   if (pad) {
-    const a = overlapsPicture(pad.cx, pad.cy, pad.r) ? 0.5 : 1;
-    ctx.globalAlpha = a;
+    ctx.globalAlpha = alpha;
     circle(ctx, pad.cx * d, pad.cy * d, pad.r * d, 'rgba(24,28,56,0.9)', '#8f9bd0', d);
     const dir = st.dpadPointer ? dpadDir(st.dpadPointer.dx, st.dpadPointer.dy, pad.r) : null;
     const arrows: Array<[string, number, number, string]> = [
@@ -78,7 +76,7 @@ export function drawTouchControls(ctx: CanvasRenderingContext2D, st: TouchDrawSt
   }
 
   for (const b of geom.buttons) {
-    ctx.globalAlpha = overlapsPicture(b.cx, b.cy, b.r) ? 0.55 : 1;
+    ctx.globalAlpha = alpha;
     const down = st.isDown(b.action);
     circle(ctx, b.cx * d, b.cy * d, b.r * d, down ? '#f2c230' : 'rgba(24,28,56,0.9)', down ? '#fff' : '#8f9bd0', d);
     label(ctx, b.label, b.cx * d, b.cy * d, b.r * 1.5 * d, down ? '#101018' : '#e8ecff', d, 'small');

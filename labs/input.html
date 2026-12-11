@@ -7,24 +7,29 @@
     <title>Input lab</title>
     <style>
       html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
-      #bar {
-        position: fixed; top: max(2px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
-        display: flex; gap: 6px; z-index: 10; opacity: 0.85;
+      #menu {
+        position: fixed; top: max(4px, env(safe-area-inset-top)); right: max(4px, env(safe-area-inset-right));
+        z-index: 10; display: flex; gap: 6px; align-items: flex-start; flex-direction: row-reverse;
       }
-      #bar button {
-        font: bold 12px monospace; min-width: 56px; min-height: 36px; padding: 0 8px;
+      #menu button {
+        font: bold 12px monospace; min-width: 44px; min-height: 40px; padding: 0 8px;
         background: #222a55; color: #fff; border: 1px solid #8f9bd0; border-radius: 6px; touch-action: manipulation;
       }
+      #bar { display: none; gap: 6px; flex-direction: row-reverse; }
+      #bar.open { display: flex; }
     </style>
   </head>
   <body>
     <canvas id="screen"></canvas>
-    <div id="bar">
+    <div id="menu">
+      <button id="toggle" aria-label="Lab menu">&#9776;</button>
+      <div id="bar">
       <button id="layout">LAYOUT</button>
       <button id="fade">FADE</button>
       <button id="wipe">WIPE</button>
       <button id="slats">SLATS</button>
       <button id="crt">CRT</button>
+      </div>
     </div>
     <script type="module" src="./input.ts"></script>
   </body>

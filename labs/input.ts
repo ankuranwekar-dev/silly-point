@@ -118,6 +118,7 @@ game.start();
 
 let layoutIdx = 0;
 const byId = (id: string): HTMLElement => document.getElementById(id)!;
+byId('toggle').addEventListener('click', () => { byId('bar').classList.toggle('open'); });
 byId('layout').addEventListener('click', () => {
   layoutIdx = (layoutIdx + 1) % LAYOUTS.length;
   lab.setLayout(LAYOUTS[layoutIdx]!.layout);

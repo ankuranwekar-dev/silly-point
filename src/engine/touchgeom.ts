@@ -27,6 +27,7 @@ export interface DpadGeom { cx: number; cy: number; r: number; deadR: number; hi
 
 export interface TouchGeometry {
   unit: number;
+  mode: 'gutter' | 'overlay';
   dpad: DpadGeom | null;
   buttons: TouchButton[];
 }
@@ -66,42 +67,62 @@ export function arrowsToDir(up: boolean, down: boolean, left: boolean, right: bo
   return map[key] ?? null;
 }
 
-/** Arc of A/B/C around the bottom-right corner; positions in units from that corner. */
-const ARC: Partial<Record<Action, [number, number]>> = {
-  b: [-1.76, -0.37], a: [-1.27, -1.27], c: [-0.37, -1.76],
-};
+export const CONTROL_MARGIN = 8;
+const GAP = 4;
+const MIN_DD = 44;
+const MAX_DD = 64;
+const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
 
+/**
+ * Right cluster, two columns wide, from the bottom: B A / C (centred) / BACK RUN.
+ * Left: D-pad bottom-left, pause (and replay below it) top-left. All sizes derive from the
+ * width of the region each cluster may use, so nothing can spill past the gutter, the safe
+ * area or the screen. Drawn size shrinks to fit; hit radii stay at least 28 css px.
+ */
 export function computeTouchGeometry(layout: Layout, tl: TouchLayout): TouchGeometry {
   const ins: Insets = layout.insets;
-  const unit = Math.max(56, Math.min(76, layout.cssHeight * 0.15));
-  const m = Math.max(8, unit * 0.2);
-  const left = ins.left + m;
-  const right = layout.cssWidth - ins.right - m;
-  const bottom = layout.cssHeight - ins.bottom - m;
-  const top = ins.top + m;
-  const r = unit / 2;
+  const M = CONTROL_MARGIN;
+  const x0 = ins.left;
+  const x1 = layout.cssWidth - ins.right;
+  const y0 = ins.top;
+  const y1 = layout.cssHeight - ins.bottom;
+  const usableH = y1 - y0;
+  const gutterMode = layout.touchMode === 'gutter';
+  const overlayDd = clamp(layout.cssHeight * 0.14, MIN_DD, 60);
+  const wl = gutterMode ? layout.game.x - x0 : 2 * overlayDd + GAP + 2 * M;
+  const wr = gutterMode ? x1 - (layout.game.x + layout.game.w) : 2 * overlayDd + GAP + 2 * M;
+  const dd = Math.min(
+    clamp((Math.min(wl, wr) - 2 * M - GAP) / 2, MIN_DD, MAX_DD),
+    (usableH - 2 * M - 2 * GAP) / 3,
+  );
+  const r = dd / 2;
 
   let dpad: DpadGeom | null = null;
   if (tl.dpad) {
-    const R = unit * 1.3;
-    dpad = { cx: left + R, cy: bottom - R, r: R, deadR: R * DPAD_DEAD_FRACTION, hitR: R * 1.25 };
+    const rMax = (usableH - 2 * M - (2 * dd + GAP) - 8) / 2;
+    const rr = Math.min(gutterMode ? (wl - 2 * M) / 2 : clamp(layout.cssHeight * 0.19, 46, 76), layout.cssHeight * 0.2, rMax);
+    dpad = { cx: x0 + M + rr, cy: y1 - M - rr, r: rr, deadR: rr * DPAD_DEAD_FRACTION, hitR: rr + M };
   }
 
   const buttons: TouchButton[] = [];
-  const add = (action: Action, cx: number, cy: number, rr = r): void => {
+  const add = (action: Action, cx: number, cy: number): void => {
     const label = tl.buttons[action];
     if (label === undefined) return;
-    buttons.push({ action, label, cx, cy, r: rr, hitR: Math.max(MIN_HIT_RADIUS, rr + 4) });
+    buttons.push({ action, label, cx, cy, r, hitR: Math.max(MIN_HIT_RADIUS, r + 4) });
   };
-  for (const act of ['a', 'b', 'c'] as const) {
-    const o = ARC[act]!;
-    add(act, right + o[0] * unit, bottom + o[1] * unit);
-  }
-  add('run', right - 0.5 * unit, bottom - 3.0 * unit);
-  add('back', right - 1.65 * unit, bottom - 3.0 * unit);
-  add('pause', left + 0.5 * unit, top + 0.5 * unit);
-  add('replay', left + 1.65 * unit, top + 0.5 * unit);
-  return { unit, dpad, buttons };
+  const colR = x1 - M - r;
+  const colL = colR - dd - GAP;
+  const colM = (colL + colR) / 2;
+  const row0 = y1 - M - r;
+  const pitch = dd + GAP;
+  add('b', colL, row0);
+  add('a', colR, row0);
+  add('c', colM, row0 - pitch);
+  add('back', colL, row0 - 2 * pitch);
+  add('run', colR, row0 - 2 * pitch);
+  add('pause', x0 + M + r, y0 + M + r);
+  add('replay', x0 + M + r, y0 + M + r + pitch);
+  return { unit: dd, mode: gutterMode ? 'gutter' : 'overlay', dpad, buttons };
 }
 
 export type TouchHit = { kind: 'dpad' } | { kind: 'button'; action: Action } | null;
